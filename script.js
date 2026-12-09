@@ -619,3 +619,30 @@
           break;
         }
       }
+
+      mouse.justPressed = false;
+      keysJustPressed.clear();
+    }
+
+    function drawButton(btn, fillOverride) {
+      const isHover = gameState.hoveredId === btn.id;
+      ctx.fillStyle = fillOverride || (isHover ? "#1e5c45" : "#11382a");
+      ctx.fillRect(btn.x, btn.y, btn.width, btn.height);
+      ctx.strokeStyle = isHover ? PALETTE.goldGlow : PALETTE.gold;
+      ctx.lineWidth = isHover ? 2.4 : 1.5;
+      ctx.strokeRect(btn.x, btn.y, btn.width, btn.height);
+      ctx.fillStyle = PALETTE.cream;
+      ctx.font = "bold " + (btn.height > 40 ? 15 : 12) + "px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(btn.label, btn.x + btn.width / 2, btn.y + btn.height / 2);
+    }
+
+    function drawImperialGarden() {
+      const w = CONFIG.LOGICAL_WIDTH;
+      const h = CONFIG.LOGICAL_HEIGHT;
+      const bg = ctx.createRadialGradient(w * 0.5, h * 0.45, 90, w * 0.5, h * 0.5, w * 0.78);
+      bg.addColorStop(0, PALETTE.emeraldDeep);
+      bg.addColorStop(1, PALETTE.forestDark);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
