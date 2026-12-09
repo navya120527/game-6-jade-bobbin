@@ -322,3 +322,30 @@
         }
       }
       return null;
+    }
+
+    function selectOrWindNode(nodeId) {
+      if (!gameState.selectedNodeId) {
+        gameState.selectedNodeId = nodeId;
+        AudioFX.tap();
+        gameState.statusMessage = "Selected Bobbin " + nodeId + ". Choose target node to wind.";
+        return;
+      }
+      if (gameState.selectedNodeId === nodeId) {
+        gameState.selectedNodeId = null;
+        return;
+      }
+
+      const fromId = gameState.selectedNodeId;
+      const toId = nodeId;
+      gameState.selectedNodeId = null;
+
+      // Find matching target seam
+      const seam = gameState.targetSeams.find(function (s) {
+        return !s.done && seamMatches(fromId, toId, s);
+      });
+
+      if (seam) {
+        const cost = seam.cost;
+        gameState.spoolRemaining = Math.max(0, gameState.spoolRemaining - cost);
+        seam.done = true;
