@@ -484,3 +484,30 @@
     }
 
     function update(dt) {
+      gameState.elapsedTime += dt;
+      gameState.frameCount += 1;
+      gameState.hoveredId = null;
+
+      if (!gameState.isPaused) {
+        for (let i = 0; i < gameState.fireflies.length; i++) {
+          const f = gameState.fireflies[i];
+          f.x += f.vx * dt;
+          f.y += f.vy * dt;
+          if (f.x < 40) f.x = CONFIG.LOGICAL_WIDTH - 40;
+          if (f.x > CONFIG.LOGICAL_WIDTH - 40) f.x = 40;
+          if (f.y < 70) f.y = CONFIG.LOGICAL_HEIGHT - 80;
+          if (f.y > CONFIG.LOGICAL_HEIGHT - 80) f.y = 70;
+        }
+      }
+
+      const btns = gameState.uiButtons;
+      switch (gameState.gameStatus) {
+        case GAME_STATUS.MENU: {
+          const hit = checkButtons([btns.startGame, btns.levelSelect, btns.instructions]);
+          if (hit === btns.startGame || keysJustPressed.has("Enter") || keysJustPressed.has("Space")) startLevel(1);
+          else if (hit === btns.levelSelect) gameState.gameStatus = GAME_STATUS.LEVEL_SELECT;
+          else if (hit === btns.instructions) gameState.gameStatus = GAME_STATUS.INSTRUCTIONS;
+          break;
+        }
+        case GAME_STATUS.LEVEL_SELECT: {
+          const hit = checkButtons([btns.lvl1Btn, btns.lvl2Btn, btns.backMenu]);
