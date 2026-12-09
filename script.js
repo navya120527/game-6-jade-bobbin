@@ -862,3 +862,30 @@
       ctx.font = "bold 46px Georgia, serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
+      ctx.fillText(CONFIG.GAME_TITLE, cx, 180);
+
+      ctx.fillStyle = PALETTE.jadeBright;
+      ctx.font = "italic 19px Georgia, serif";
+      ctx.fillText(CONFIG.SUBTITLE, cx, 230);
+
+      drawButton(gameState.uiButtons.startGame, "#1b5e43");
+      drawButton(gameState.uiButtons.levelSelect);
+      drawButton(gameState.uiButtons.instructions);
+
+      ctx.fillStyle = PALETTE.creamMuted;
+      ctx.font = "13px Georgia, serif";
+      ctx.fillText("Controls: Click Bobbins or [1-5] / [WASD + Space]  |  [F] Brace Stones  |  [P] Pause  |  [R] Restart", cx, 545);
+    }
+
+    function drawLevelSelect() {
+      const cx = CONFIG.LOGICAL_WIDTH / 2;
+      ctx.fillStyle = PALETTE.goldGlow;
+      ctx.font = "bold 34px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("SELECT IMPERIAL TERRACE", cx, 195);
+
+      drawButton(gameState.uiButtons.lvl1Btn, "#1b5e43");
+      ctx.fillStyle = PALETTE.creamMuted;
+      ctx.font = "13px Georgia, serif";
+      ctx.fillText("Introductory Jade Garden", gameState.uiButtons.lvl1Btn.x + 130, gameState.uiButtons.lvl1Btn.y + 106);
+
