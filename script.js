@@ -457,3 +457,30 @@
 
     function updateCounterweights(dt) {
       for (let i = 0; i < gameState.counterweights.length; i++) {
+        const cw = gameState.counterweights[i];
+        cw.crack = Math.min(100, cw.crack + cw.rate * dt);
+
+        if (cw.crack >= 60 && gameState.debrisParticles.length < 40 && Math.random() < dt * 6) {
+          gameState.debrisParticles.push({
+            x: cw.x + Math.random() * cw.width,
+            y: cw.y + cw.height,
+            vy: 60 + Math.random() * 50,
+            life: 0.9
+          });
+        }
+
+        // Player touching a counterweight braces it slightly
+        if (pointInRect(gameState.player.x, gameState.player.y, cw)) {
+          cw.crack = Math.max(0, cw.crack - 28 * dt);
+        }
+
+        if (cw.crack >= 100) {
+          gameState.failureReason = cw.label + " counterweight cracked and overwhelmed the garden!";
+          gameState.gameStatus = GAME_STATUS.LOST;
+          AudioFX.lose();
+          return;
+        }
+      }
+    }
+
+    function update(dt) {
