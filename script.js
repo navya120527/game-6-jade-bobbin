@@ -700,3 +700,30 @@
         ctx.moveTo(nA.x, nA.y);
         ctx.lineTo(nB.x, nB.y);
         ctx.stroke();
+        ctx.restore();
+      });
+
+      // Wound tensioned golden threads
+      gameState.woundThreads.forEach(function (t) {
+        ctx.save();
+        ctx.shadowColor = PALETTE.goldGlow;
+        ctx.shadowBlur = 10;
+        ctx.strokeStyle = PALETTE.goldGlow;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(t.x1, t.y1);
+        ctx.lineTo(t.x2, t.y2);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Jade-tablet bobbin nodes
+      gameState.nodes.forEach(function (n) {
+        const isSelected = gameState.selectedNodeId === n.id;
+        const isHover = gameState.hoveredId === n.id;
+        ctx.fillStyle = isSelected ? PALETTE.jadeBright : PALETTE.jade;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = isSelected || isHover ? PALETTE.goldGlow : PALETTE.gold;
