@@ -349,3 +349,30 @@
         const cost = seam.cost;
         gameState.spoolRemaining = Math.max(0, gameState.spoolRemaining - cost);
         seam.done = true;
+        gameState.completedSeams += 1;
+        const nA = gameState.nodes.find(function (n) { return n.id === fromId; });
+        const nB = gameState.nodes.find(function (n) { return n.id === toId; });
+        gameState.woundThreads.push({ x1: nA.x, y1: nA.y, x2: nB.x, y2: nB.y, valid: true });
+        AudioFX.wind();
+
+        for (let k = 0; k < 10; k++) {
+          const t = k / 9;
+          gameState.threadParticles.push({
+            x: nA.x + (nB.x - nA.x) * t,
+            y: nA.y + (nB.y - nA.y) * t,
+            vy: -25 - Math.random() * 25,
+            life: 0.7
+          });
+        }
+
+        gameState.statusMessage =
+          "Seam " + fromId + "-" + toId + " wound! (" + gameState.completedSeams + "/" + gameState.requiredSeams + ")";
+
+        if (gameState.completedSeams >= gameState.requiredSeams) {
+          gameState.score += Math.round(gameState.spoolRemaining * 10 + gameState.completedSeams * 250);
+          gameState.gameStatus = GAME_STATUS.WON;
+          AudioFX.win();
+          return;
+        }
+      } else {
+        // Invalid winding wastes small spool tension & flashes error
