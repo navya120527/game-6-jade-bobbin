@@ -808,3 +808,30 @@
       ctx.lineWidth = 2;
       ctx.stroke();
     }
+
+    function drawHud() {
+      const w = CONFIG.LOGICAL_WIDTH;
+      ctx.fillStyle = PALETTE.panelBg;
+      ctx.fillRect(20, 12, w - 40, 44);
+      ctx.strokeStyle = PALETTE.gold;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(20, 12, w - 40, 44);
+
+      ctx.fillStyle = PALETTE.goldGlow;
+      ctx.font = "bold 15px Georgia, serif";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("LEVEL " + gameState.currentLevel, 34, 34);
+
+      ctx.fillStyle = gameState.spoolRemaining <= 30 ? PALETTE.danger : PALETTE.jadeBright;
+      ctx.fillText("SPOOL: " + gameState.spoolRemaining + "/" + gameState.spoolMax, 145, 34);
+
+      ctx.fillStyle = PALETTE.gold;
+      ctx.fillText("SEAMS: " + gameState.completedSeams + "/" + gameState.requiredSeams, 330, 34);
+
+      const maxCrack = gameState.counterweights.reduce(function (m, c) { return Math.max(m, c.crack); }, 0);
+      const hazardText = gameState.shadowActive
+        ? (gameState.shadow.ready ? "SHADOW ACTIVE | STONE: " + Math.round(maxCrack) + "%" : "SHADOW IN " + Math.max(0, 3 - gameState.levelTime).toFixed(1) + "s")
+        : "CALM GARDEN";
+      ctx.fillStyle = maxCrack >= 70 || (gameState.shadowActive && gameState.shadow.ready) ? PALETTE.danger : PALETTE.creamMuted;
+      ctx.fillText(hazardText, 495, 34);
