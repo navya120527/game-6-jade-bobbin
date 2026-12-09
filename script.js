@@ -916,3 +916,30 @@
         "• Level 2 introduces a 3-second trailing shadow that retraces your exact path!",
         "• Brace cracking stone counterweights with [F] before they overwhelm the stage.",
         "• [P] Pause  |  [R] Instant Restart  |  [M] Mute Sound"
+      ].forEach(function (l, i) { ctx.fillText(l, cx, 225 + i * 48); });
+
+      drawButton(gameState.uiButtons.backMenu);
+    }
+
+    function drawModal(title, subtitle, btns, accent) {
+      ctx.fillStyle = "rgba(4, 13, 10, 0.72)";
+      ctx.fillRect(0, 0, CONFIG.LOGICAL_WIDTH, CONFIG.LOGICAL_HEIGHT);
+      ctx.fillStyle = PALETTE.panelBg;
+      ctx.fillRect(380, 200, 520, 330);
+      ctx.strokeStyle = accent || PALETTE.gold;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(380, 200, 520, 330);
+
+      ctx.fillStyle = accent || PALETTE.goldGlow;
+      ctx.font = "bold 30px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText(title, CONFIG.LOGICAL_WIDTH / 2, 255);
+
+      ctx.fillStyle = PALETTE.cream;
+      ctx.font = "15px Georgia, serif";
+      ctx.fillText(subtitle, CONFIG.LOGICAL_WIDTH / 2, 295);
+      btns.forEach(function (b) { drawButton(b); });
+    }
+
+    function render() {
+      drawImperialGarden();
