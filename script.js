@@ -781,3 +781,30 @@
       // Trailing Shadow (Level 2)
       if (gameState.shadowActive && gameState.shadow.ready) {
         const sh = gameState.shadow;
+        ctx.save();
+        ctx.shadowColor = PALETTE.shadowGlow;
+        ctx.shadowBlur = 16;
+        ctx.fillStyle = PALETTE.shadowViolet;
+        ctx.beginPath();
+        ctx.arc(sh.x, sh.y, sh.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = PALETTE.shadowGlow;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#e9d5ff";
+        ctx.font = "bold 10px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("SHADOW", sh.x, sh.y - sh.radius - 7);
+        ctx.restore();
+      }
+
+      // Weaver cursor
+      const p = gameState.player;
+      ctx.fillStyle = PALETTE.goldGlow;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
