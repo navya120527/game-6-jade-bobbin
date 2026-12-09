@@ -511,3 +511,30 @@
         }
         case GAME_STATUS.LEVEL_SELECT: {
           const hit = checkButtons([btns.lvl1Btn, btns.lvl2Btn, btns.backMenu]);
+          if (hit === btns.lvl1Btn) startLevel(1);
+          else if (hit === btns.lvl2Btn) startLevel(2);
+          else if (hit === btns.backMenu || keysJustPressed.has("Escape")) gameState.gameStatus = GAME_STATUS.MENU;
+          break;
+        }
+        case GAME_STATUS.INSTRUCTIONS: {
+          const hit = checkButtons([btns.backMenu]);
+          if (hit === btns.backMenu || keysJustPressed.has("Escape") || keysJustPressed.has("Enter")) gameState.gameStatus = GAME_STATUS.MENU;
+          break;
+        }
+        case GAME_STATUS.PLAYING: {
+          gameState.levelTime += dt;
+          if (gameState.errorFlash > 0) gameState.errorFlash = Math.max(0, gameState.errorFlash - dt * 2);
+
+          const playingBtns = [btns.mute, btns.pause, btns.restart];
+          if (gameState.currentLevel === 2) playingBtns.push(btns.braceStones);
+          const hit = checkButtons(playingBtns);
+
+          if (hit === btns.mute || keysJustPressed.has("KeyM")) {
+            gameState.muted = !gameState.muted;
+          } else if (hit === btns.pause || keysJustPressed.has("KeyP") || keysJustPressed.has("Escape")) {
+            gameState.isPaused = true;
+            gameState.gameStatus = GAME_STATUS.PAUSED;
+          } else if (hit === btns.restart || keysJustPressed.has("KeyR")) {
+            startLevel(gameState.currentLevel);
+          } else {
+            if ((hit === btns.braceStones || keysJustPressed.has("KeyF")) && gameState.currentLevel === 2) {
