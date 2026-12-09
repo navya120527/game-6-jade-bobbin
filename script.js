@@ -403,3 +403,30 @@
       let my = 0;
       if (keysDown.has("KeyA") || keysDown.has("ArrowLeft")) mx -= 1;
       if (keysDown.has("KeyD") || keysDown.has("ArrowRight")) mx += 1;
+      if (keysDown.has("KeyW") || keysDown.has("ArrowUp")) my -= 1;
+      if (keysDown.has("KeyS") || keysDown.has("ArrowDown")) my += 1;
+
+      if (mx !== 0 || my !== 0) {
+        const len = Math.hypot(mx, my);
+        gameState.player.x = Math.max(80, Math.min(CONFIG.LOGICAL_WIDTH - 80, gameState.player.x + (mx / len) * gameState.player.speed * dt));
+        gameState.player.y = Math.max(95, Math.min(CONFIG.LOGICAL_HEIGHT - 85, gameState.player.y + (my / len) * gameState.player.speed * dt));
+      }
+
+      // Space / Enter winds nearest bobbin node
+      if (keysJustPressed.has("Space") || keysJustPressed.has("Enter")) {
+        let nearest = null;
+        let bestDist = 75;
+        for (let i = 0; i < gameState.nodes.length; i++) {
+          const n = gameState.nodes[i];
+          const d = Math.hypot(gameState.player.x - n.x, gameState.player.y - n.y);
+          if (d < bestDist) {
+            bestDist = d;
+            nearest = n;
+          }
+        }
+        if (nearest) selectOrWindNode(nearest.id);
+      }
+
+      // Trailing 3-second shadow path-following (Level 2)
+      if (gameState.shadowActive && gameState.gameStatus === GAME_STATUS.PLAYING) {
+        gameState.pathHistory.push({ x: gameState.player.x, y: gameState.player.y, t: gameState.levelTime });
