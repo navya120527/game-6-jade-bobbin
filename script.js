@@ -997,3 +997,12 @@
   }
 
   function init() {
+    const canvas = document.getElementById("game-canvas");
+    const stageContainer = document.getElementById("stage-container");
+    if (!canvas || !stageContainer) throw new Error("Required canvas or stage container element not found.");
+    global.JadeTabletBobbin = createRuntime(canvas, stageContainer);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})(window);
