@@ -970,3 +970,30 @@
 
     let lastTimestamp = 0;
     function frameLoop(timestamp) {
+      if (lastTimestamp === 0) lastTimestamp = timestamp;
+      const rawDt = (timestamp - lastTimestamp) / 1000;
+      lastTimestamp = timestamp;
+      const dt = Math.min(Math.max(rawDt, 0), CONFIG.MAX_DT);
+      update(dt);
+      render();
+      global.requestAnimationFrame(frameLoop);
+    }
+
+    global.addEventListener("resize", handleResize);
+    handleResize();
+    global.requestAnimationFrame(frameLoop);
+
+    return {
+      CONFIG: CONFIG,
+      GAME_STATUS: GAME_STATUS,
+      gameState: gameState,
+      startLevel: startLevel,
+      selectOrWindNode: selectOrWindNode,
+      braceCounterweights: braceCounterweights,
+      update: update,
+      render: render,
+      _testClick: function (x, y) { mouse.x = x; mouse.y = y; mouse.justPressed = true; }
+    };
+  }
+
+  function init() {
