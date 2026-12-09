@@ -133,3 +133,30 @@
       crack: function () { tone(140, 80, 0.15, "square", 0.1); },
       shadowWarn: function () { tone(280, 210, 0.2, "sine", 0.1); },
       win: function () { tone(523, 784, 0.28, "triangle", 0.18); },
+      lose: function () { tone(175, 65, 0.35, "sawtooth", 0.18); }
+    };
+  })();
+
+  function initFireflies() {
+    const list = [];
+    for (let i = 0; i < 32; i++) {
+      list.push({
+        x: 60 + Math.random() * (CONFIG.LOGICAL_WIDTH - 120),
+        y: 80 + Math.random() * (CONFIG.LOGICAL_HEIGHT - 160),
+        vx: (Math.random() - 0.5) * 14,
+        vy: -8 + Math.random() * 16,
+        r: 1.4 + Math.random() * 1.8,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+    gameState.fireflies = list;
+  }
+
+  function pointInRect(px, py, rect) {
+    return px >= rect.x && px <= rect.x + rect.width && py >= rect.y && py <= rect.y + rect.height;
+  }
+
+  function pointInCircle(px, py, cx, cy, r) {
+    const dx = px - cx;
+    const dy = py - cy;
+    return dx * dx + dy * dy <= r * r;
