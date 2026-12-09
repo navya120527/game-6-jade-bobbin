@@ -187,3 +187,30 @@
       gameState.nodes = [
         { id: "N1", label: "1", x: 390, y: 360, radius: 28 },
         { id: "N2", label: "2", x: 640, y: 245, radius: 28 },
+        { id: "N3", label: "3", x: 890, y: 360, radius: 28 }
+      ];
+      gameState.targetSeams = [
+        { from: "N1", to: "N2", cost: 30, done: false },
+        { from: "N2", to: "N3", cost: 30, done: false }
+      ];
+      gameState.requiredSeams = 2;
+      gameState.shadowActive = false;
+      gameState.counterweights = [];
+      gameState.player.x = 390;
+      gameState.player.y = 430;
+      gameState.tutorialMessages = [
+        "Click Jade Bobbin [1] then [2] (or press 1 then 2) to wind golden thread.",
+        "Complete the seam pattern shown in gold before your spool empties!",
+        "Move the weaver with WASD/Arrows and press Space near any bobbin to wind."
+      ];
+    } else {
+      gameState.spoolMax = 150;
+      gameState.spoolRemaining = 150;
+      gameState.nodes = [
+        { id: "N1", label: "1", x: 360, y: 270, radius: 26 },
+        { id: "N2", label: "2", x: 640, y: 185, radius: 26 },
+        { id: "N3", label: "3", x: 920, y: 270, radius: 26 },
+        { id: "N4", label: "4", x: 810, y: 485, radius: 26 },
+        { id: "N5", label: "5", x: 470, y: 485, radius: 26 }
+      ];
+      gameState.targetSeams = [
