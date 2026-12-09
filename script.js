@@ -52,3 +52,30 @@
     isPaused: false,
     muted: false,
     score: 0,
+    elapsedTime: 0,
+    levelTime: 0,
+    frameCount: 0,
+    hoveredId: null,
+    statusMessage: "Select a jade bobbin node to begin winding.",
+    failureReason: "",
+
+    // Weaver cursor (for keyboard movement & 3s trailing shadow path)
+    player: { x: 410, y: 360, radius: 14, speed: 220 },
+
+    // Bobbin & Seam State
+    nodes: [],
+    selectedNodeId: null,
+    targetSeams: [],
+    woundThreads: [],
+    completedSeams: 0,
+    requiredSeams: 2,
+    spoolRemaining: 100,
+    spoolMax: 100,
+    errorFlash: 0,
+
+    // Level 2 Hazards
+    shadowActive: false,
+    shadow: { x: 410, y: 360, radius: 15, ready: false },
+    pathHistory: [],
+    counterweights: [],
+    debrisParticles: [],
