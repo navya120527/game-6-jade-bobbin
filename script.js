@@ -430,3 +430,30 @@
       // Trailing 3-second shadow path-following (Level 2)
       if (gameState.shadowActive && gameState.gameStatus === GAME_STATUS.PLAYING) {
         gameState.pathHistory.push({ x: gameState.player.x, y: gameState.player.y, t: gameState.levelTime });
+
+        const targetTime = gameState.levelTime - CONFIG.SHADOW_DELAY;
+        if (targetTime >= 0) {
+          if (!gameState.shadow.ready) {
+            gameState.shadow.ready = true;
+            AudioFX.shadowWarn();
+          }
+          // Find recorded path point at targetTime
+          while (gameState.pathHistory.length > 2 && gameState.pathHistory[1].t <= targetTime) {
+            gameState.pathHistory.shift();
+          }
+          const pt = gameState.pathHistory[0];
+          gameState.shadow.x = pt.x;
+          gameState.shadow.y = pt.y;
+
+          const dist = Math.hypot(gameState.player.x - gameState.shadow.x, gameState.player.y - gameState.shadow.y);
+          if (dist < gameState.player.radius + gameState.shadow.radius) {
+            gameState.failureReason = "The 3-second trailing shadow caught your weaver!";
+            gameState.gameStatus = GAME_STATUS.LOST;
+            AudioFX.lose();
+          }
+        }
+      }
+    }
+
+    function updateCounterweights(dt) {
+      for (let i = 0; i < gameState.counterweights.length; i++) {
