@@ -160,3 +160,30 @@
     const dx = px - cx;
     const dy = py - cy;
     return dx * dx + dy * dy <= r * r;
+  }
+
+  function seamMatches(a, b, seam) {
+    return (seam.from === a && seam.to === b) || (seam.from === b && seam.to === a);
+  }
+
+  function startLevel(levelNum) {
+    gameState.currentLevel = levelNum;
+    gameState.isPaused = false;
+    gameState.levelTime = 0;
+    gameState.selectedNodeId = null;
+    gameState.woundThreads = [];
+    gameState.completedSeams = 0;
+    gameState.errorFlash = 0;
+    gameState.failureReason = "";
+    gameState.debrisParticles = [];
+    gameState.threadParticles = [];
+    gameState.pathHistory = [];
+    gameState.tutorialIndex = 0;
+    gameState.tutorialTimer = 0;
+
+    if (levelNum === 1) {
+      gameState.spoolMax = 100;
+      gameState.spoolRemaining = 100;
+      gameState.nodes = [
+        { id: "N1", label: "1", x: 390, y: 360, radius: 28 },
+        { id: "N2", label: "2", x: 640, y: 245, radius: 28 },
