@@ -592,3 +592,30 @@
         case GAME_STATUS.PAUSED: {
           const hit = checkButtons([btns.resume, btns.pauseRestart, btns.pauseMenu]);
           if (hit === btns.resume || keysJustPressed.has("KeyP") || keysJustPressed.has("Escape")) {
+            gameState.isPaused = false;
+            gameState.gameStatus = GAME_STATUS.PLAYING;
+          } else if (hit === btns.pauseRestart || keysJustPressed.has("KeyR")) {
+            startLevel(gameState.currentLevel);
+          } else if (hit === btns.pauseMenu) {
+            gameState.isPaused = false;
+            gameState.gameStatus = GAME_STATUS.MENU;
+          }
+          break;
+        }
+        case GAME_STATUS.WON: {
+          const list = gameState.currentLevel < 2
+            ? [btns.nextLevel, btns.pauseRestart, btns.pauseMenu]
+            : [btns.pauseRestart, btns.pauseMenu];
+          const hit = checkButtons(list);
+          if (gameState.currentLevel < 2 && (hit === btns.nextLevel || keysJustPressed.has("Enter"))) startLevel(2);
+          else if (hit === btns.pauseRestart || keysJustPressed.has("KeyR")) startLevel(gameState.currentLevel);
+          else if (hit === btns.pauseMenu || keysJustPressed.has("Escape")) gameState.gameStatus = GAME_STATUS.MENU;
+          break;
+        }
+        case GAME_STATUS.LOST: {
+          const hit = checkButtons([btns.pauseRestart, btns.pauseMenu]);
+          if (hit === btns.pauseRestart || keysJustPressed.has("KeyR") || keysJustPressed.has("Enter")) startLevel(gameState.currentLevel);
+          else if (hit === btns.pauseMenu || keysJustPressed.has("Escape")) gameState.gameStatus = GAME_STATUS.MENU;
+          break;
+        }
+      }
