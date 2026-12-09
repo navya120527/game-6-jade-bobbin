@@ -106,3 +106,30 @@
 
   const AudioFX = (function () {
     let ctx = null;
+    function tone(f1, f2, dur, type, vol) {
+      if (gameState.muted) return;
+      const AC = global.AudioContext || global.webkitAudioContext;
+      if (!AC) return;
+      if (!ctx) ctx = new AC();
+      if (ctx.state === "suspended") ctx.resume().catch(function () {});
+      const t = ctx.currentTime;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(f1, t);
+      if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol || 0.14, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t);
+      o.stop(t + dur + 0.02);
+    }
+    return {
+      tap: function () { tone(540, 720, 0.07, "sine", 0.11); },
+      wind: function () { tone(440, 660, 0.15, "triangle", 0.15); },
+      error: function () { tone(210, 130, 0.18, "sawtooth", 0.14); },
+      crack: function () { tone(140, 80, 0.15, "square", 0.1); },
+      shadowWarn: function () { tone(280, 210, 0.2, "sine", 0.1); },
+      win: function () { tone(523, 784, 0.28, "triangle", 0.18); },
