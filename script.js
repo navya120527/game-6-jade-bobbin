@@ -295,3 +295,30 @@
       keysJustPressed.clear();
     });
 
+    function handleResize() {
+      const padding = 24;
+      const availW = Math.max(320, global.innerWidth - padding);
+      const availH = Math.max(180, global.innerHeight - padding);
+      const scale = Math.min(availW / CONFIG.LOGICAL_WIDTH, availH / CONFIG.LOGICAL_HEIGHT);
+      const displayW = Math.floor(CONFIG.LOGICAL_WIDTH * scale);
+      const displayH = Math.floor(CONFIG.LOGICAL_HEIGHT * scale);
+
+      stageContainer.style.width = displayW + "px";
+      stageContainer.style.height = displayH + "px";
+      canvas.style.width = displayW + "px";
+      canvas.style.height = displayH + "px";
+
+      const dpr = Math.min(global.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(CONFIG.LOGICAL_WIDTH * dpr);
+      canvas.height = Math.floor(CONFIG.LOGICAL_HEIGHT * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function checkButtons(list) {
+      for (let i = 0; i < list.length; i++) {
+        if (pointInRect(mouse.x, mouse.y, list[i])) {
+          gameState.hoveredId = list[i].id;
+          if (mouse.justPressed) return list[i];
+        }
+      }
+      return null;
