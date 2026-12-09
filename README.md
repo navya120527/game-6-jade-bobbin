@@ -17,3 +17,7 @@ A 2D HTML5 Canvas puzzle game set in imperial terrace gardens.
 - CSS3
 - Vanilla JavaScript
 - Web Audio API
+
+## Local Execution & Testing
+- Open `index.html` in any modern desktop browser.
+- Run automated tests: `node tests.js`
