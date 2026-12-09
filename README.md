@@ -11,3 +11,9 @@ A 2D HTML5 Canvas puzzle game set in imperial terrace gardens.
 - **Keyboard:** `WASD` / `Arrows` move weaver, `Space`/`Enter` wind nearest node, or press `1`–`5`
 - **F:** Brace cracking stone counterweights (Level 2)
 - **P / Esc:** Pause / Resume | **R:** Instant Restart | **M:** Mute / Unmute
+
+## Technology
+- HTML5 & HTML5 Canvas 2D
+- CSS3
+- Vanilla JavaScript
+- Web Audio API
