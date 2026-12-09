@@ -889,3 +889,30 @@
       ctx.font = "13px Georgia, serif";
       ctx.fillText("Introductory Jade Garden", gameState.uiButtons.lvl1Btn.x + 130, gameState.uiButtons.lvl1Btn.y + 106);
 
+      drawButton(gameState.uiButtons.lvl2Btn, "#3d2247");
+      ctx.fillText("Shadow of the Imperial Garden", gameState.uiButtons.lvl2Btn.x + 130, gameState.uiButtons.lvl2Btn.y + 106);
+
+      drawButton(gameState.uiButtons.backMenu);
+    }
+
+    function drawInstructions() {
+      const cx = CONFIG.LOGICAL_WIDTH / 2;
+      ctx.fillStyle = PALETTE.panelBg;
+      ctx.fillRect(230, 105, 820, 445);
+      ctx.strokeStyle = PALETTE.gold;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(230, 105, 820, 445);
+
+      ctx.fillStyle = PALETTE.goldGlow;
+      ctx.font = "bold 28px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("BOBBIN WEAVING MANUAL", cx, 155);
+
+      ctx.fillStyle = PALETTE.cream;
+      ctx.font = "16px Georgia, serif";
+      [
+        "• Click two Jade Bobbins (or press 1-5 / WASD + Space) to wind golden thread.",
+        "• Reproduce the glowing seam pattern before your thread spool runs out.",
+        "• Level 2 introduces a 3-second trailing shadow that retraces your exact path!",
+        "• Brace cracking stone counterweights with [F] before they overwhelm the stage.",
+        "• [P] Pause  |  [R] Instant Restart  |  [M] Mute Sound"
