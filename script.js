@@ -268,3 +268,30 @@
       const p = toLogical(e.clientX, e.clientY);
       mouse.x = p.x;
       mouse.y = p.y;
+      mouse.justPressed = true;
+    });
+
+    global.addEventListener("keydown", function (e) {
+      if (
+        e.code === "Space" ||
+        e.code === "Enter" ||
+        e.code === "ArrowUp" ||
+        e.code === "ArrowDown" ||
+        e.code === "ArrowLeft" ||
+        e.code === "ArrowRight"
+      ) {
+        e.preventDefault();
+      }
+      if (!keysDown.has(e.code)) keysJustPressed.add(e.code);
+      keysDown.add(e.code);
+    });
+
+    global.addEventListener("keyup", function (e) {
+      keysDown.delete(e.code);
+    });
+
+    global.addEventListener("blur", function () {
+      keysDown.clear();
+      keysJustPressed.clear();
+    });
+
