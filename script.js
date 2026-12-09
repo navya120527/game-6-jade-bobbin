@@ -241,3 +241,30 @@
 
   function createRuntime(canvas, stageContainer) {
     const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Could not acquire 2D rendering context.");
+    initFireflies();
+
+    const mouse = { x: CONFIG.LOGICAL_WIDTH / 2, y: CONFIG.LOGICAL_HEIGHT / 2, justPressed: false };
+    const keysDown = new Set();
+    const keysJustPressed = new Set();
+
+    function toLogical(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return { x: mouse.x, y: mouse.y };
+      return {
+        x: (clientX - rect.left) * (CONFIG.LOGICAL_WIDTH / rect.width),
+        y: (clientY - rect.top) * (CONFIG.LOGICAL_HEIGHT / rect.height)
+      };
+    }
+
+    canvas.addEventListener("mousemove", function (e) {
+      const p = toLogical(e.clientX, e.clientY);
+      mouse.x = p.x;
+      mouse.y = p.y;
+    });
+
+    canvas.addEventListener("mousedown", function (e) {
+      if (e.button !== 0) return;
+      const p = toLogical(e.clientX, e.clientY);
+      mouse.x = p.x;
+      mouse.y = p.y;
