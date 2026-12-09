@@ -646,3 +646,30 @@
       bg.addColorStop(1, PALETTE.forestDark);
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
+
+      // Lotus ponds on terrace flanks
+      [[160, 520], [w - 160, 520]].forEach(function (pt) {
+        ctx.fillStyle = PALETTE.pond;
+        ctx.beginPath();
+        ctx.ellipse(pt[0], pt[1], 110, 55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(82, 209, 156, 0.3)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Lily pads
+        ctx.fillStyle = "#22664a";
+        ctx.beginPath();
+        ctx.arc(pt[0] - 28, pt[1] - 8, 16, 0.2, Math.PI * 1.9);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(pt[0] + 30, pt[1] + 10, 13, 0.4, Math.PI * 1.85);
+        ctx.fill();
+      });
+
+      // Stone terrace border & pillars
+      ctx.strokeStyle = PALETTE.gold;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(20, 20, w - 40, h - 40);
+      ctx.fillStyle = PALETTE.stoneDark;
+      ctx.fillRect(60, 80, 24, 540);
