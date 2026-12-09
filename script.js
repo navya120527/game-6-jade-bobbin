@@ -835,3 +835,30 @@
         : "CALM GARDEN";
       ctx.fillStyle = maxCrack >= 70 || (gameState.shadowActive && gameState.shadow.ready) ? PALETTE.danger : PALETTE.creamMuted;
       ctx.fillText(hazardText, 495, 34);
+
+      gameState.uiButtons.mute.label = gameState.muted ? "MUTED" : "SOUND";
+      drawButton(gameState.uiButtons.mute, gameState.muted ? "#4a2e2e" : "#11382a");
+      drawButton(gameState.uiButtons.pause);
+      drawButton(gameState.uiButtons.restart, "#542626");
+      if (gameState.currentLevel === 2) drawButton(gameState.uiButtons.braceStones, "#3d4a3a");
+
+      // Bottom guidance bar
+      ctx.fillStyle = PALETTE.panelBg;
+      ctx.fillRect(20, CONFIG.LOGICAL_HEIGHT - 46, w - 40, 32);
+      ctx.fillStyle = PALETTE.cream;
+      ctx.font = "13px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText(gameState.statusMessage, w / 2, CONFIG.LOGICAL_HEIGHT - 30);
+
+      if (gameState.errorFlash > 0) {
+        ctx.fillStyle = "rgba(239, 68, 68, " + gameState.errorFlash * 0.22 + ")";
+        ctx.fillRect(0, 0, w, CONFIG.LOGICAL_HEIGHT);
+      }
+    }
+
+    function drawMenu() {
+      const cx = CONFIG.LOGICAL_WIDTH / 2;
+      ctx.fillStyle = PALETTE.goldGlow;
+      ctx.font = "bold 46px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
