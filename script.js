@@ -25,3 +25,30 @@
     PLAYING: "playing",
     PAUSED: "paused",
     WON: "won",
+    LOST: "lost"
+  });
+
+  const PALETTE = Object.freeze({
+    forestDark: "#061812",
+    emeraldDeep: "#0d2e22",
+    jade: "#2fa374",
+    jadeBright: "#52d19c",
+    gold: "#e0b84c",
+    goldGlow: "#ffd970",
+    stone: "#6e7370",
+    stoneDark: "#454a47",
+    cream: "#f4ebd0",
+    creamMuted: "#a8bca9",
+    pond: "#12423d",
+    shadowViolet: "#2d143d",
+    shadowGlow: "#a855f7",
+    danger: "#ef4444",
+    panelBg: "rgba(7, 22, 16, 0.9)"
+  });
+
+  const gameState = {
+    currentLevel: 1,
+    gameStatus: GAME_STATUS.MENU,
+    isPaused: false,
+    muted: false,
+    score: 0,
