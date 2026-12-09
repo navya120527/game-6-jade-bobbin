@@ -754,3 +754,30 @@
         ctx.fillRect(cw.x, cw.y, cw.width, cw.height);
         ctx.strokeStyle = danger ? PALETTE.danger : PALETTE.stoneDark;
         ctx.lineWidth = 2.5;
+        ctx.strokeRect(cw.x, cw.y, cw.width, cw.height);
+
+        // Progressive crack lines
+        if (cw.crack > 15) {
+          ctx.strokeStyle = danger ? PALETTE.danger : "#1b1d1c";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cw.x + 14, cw.y + 8);
+          ctx.lineTo(cw.x + cw.width * 0.5, cw.y + cw.height * (cw.crack / 130));
+          if (cw.crack > 50) ctx.lineTo(cw.x + cw.width - 12, cw.y + cw.height - 10);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = danger ? PALETTE.danger : PALETTE.cream;
+        ctx.font = "bold 11px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("CRACK: " + Math.round(cw.crack) + "%", cw.x + cw.width / 2, cw.y - 10);
+      });
+
+      gameState.debrisParticles.forEach(function (d) {
+        ctx.fillStyle = "rgba(150, 155, 152, " + Math.max(0, d.life) + ")";
+        ctx.fillRect(d.x, d.y, 4, 4);
+      });
+
+      // Trailing Shadow (Level 2)
+      if (gameState.shadowActive && gameState.shadow.ready) {
+        const sh = gameState.shadow;
