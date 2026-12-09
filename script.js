@@ -727,3 +727,30 @@
         ctx.fill();
 
         ctx.strokeStyle = isSelected || isHover ? PALETTE.goldGlow : PALETTE.gold;
+        ctx.lineWidth = isSelected ? 4 : 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 16px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(n.label, n.x, n.y);
+      });
+
+      // Thread particles
+      gameState.threadParticles.forEach(function (p) {
+        ctx.fillStyle = "rgba(255, 217, 112, " + Math.max(0, p.life) + ")";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function drawHazardsAndPlayer() {
+      // Cracking Stone Counterweights (Level 2)
+      gameState.counterweights.forEach(function (cw) {
+        const danger = cw.crack >= 70;
+        ctx.fillStyle = danger ? "#5c3a3a" : PALETTE.stone;
+        ctx.fillRect(cw.x, cw.y, cw.width, cw.height);
+        ctx.strokeStyle = danger ? PALETTE.danger : PALETTE.stoneDark;
+        ctx.lineWidth = 2.5;
