@@ -376,3 +376,30 @@
         }
       } else {
         // Invalid winding wastes small spool tension & flashes error
+        gameState.spoolRemaining = Math.max(0, gameState.spoolRemaining - 12);
+        gameState.errorFlash = 0.8;
+        AudioFX.error();
+        gameState.statusMessage = "Invalid seam " + fromId + "-" + toId + "! Wasted 12 thread.";
+      }
+
+      if (gameState.spoolRemaining <= 0 && gameState.completedSeams < gameState.requiredSeams) {
+        gameState.failureReason = "Thread spool exhausted before completing the seam pattern!";
+        gameState.gameStatus = GAME_STATUS.LOST;
+        AudioFX.lose();
+      }
+    }
+
+    function braceCounterweights() {
+      if (gameState.counterweights.length === 0) return;
+      gameState.counterweights.forEach(function (cw) {
+        cw.crack = Math.max(0, cw.crack - 45);
+      });
+      AudioFX.tap();
+      gameState.statusMessage = "Stone counterweights braced! Crack pressure relieved.";
+    }
+
+    function updatePlayerAndShadow(dt) {
+      let mx = 0;
+      let my = 0;
+      if (keysDown.has("KeyA") || keysDown.has("ArrowLeft")) mx -= 1;
+      if (keysDown.has("KeyD") || keysDown.has("ArrowRight")) mx += 1;
