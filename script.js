@@ -565,3 +565,30 @@
             if (gameState.gameStatus === GAME_STATUS.PLAYING) {
               updateCounterweights(dt);
             }
+
+            for (let i = gameState.threadParticles.length - 1; i >= 0; i--) {
+              const p = gameState.threadParticles[i];
+              p.y += p.vy * dt;
+              p.life -= dt;
+              if (p.life <= 0) gameState.threadParticles.splice(i, 1);
+            }
+            for (let i = gameState.debrisParticles.length - 1; i >= 0; i--) {
+              const d = gameState.debrisParticles[i];
+              d.y += d.vy * dt;
+              d.life -= dt;
+              if (d.life <= 0) gameState.debrisParticles.splice(i, 1);
+            }
+            if (gameState.tutorialMessages.length > 1) {
+              gameState.tutorialTimer += dt;
+              if (gameState.tutorialTimer >= 5.5) {
+                gameState.tutorialTimer = 0;
+                gameState.tutorialIndex = (gameState.tutorialIndex + 1) % gameState.tutorialMessages.length;
+                gameState.statusMessage = gameState.tutorialMessages[gameState.tutorialIndex];
+              }
+            }
+          }
+          break;
+        }
+        case GAME_STATUS.PAUSED: {
+          const hit = checkButtons([btns.resume, btns.pauseRestart, btns.pauseMenu]);
+          if (hit === btns.resume || keysJustPressed.has("KeyP") || keysJustPressed.has("Escape")) {
