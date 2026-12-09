@@ -673,3 +673,30 @@
       ctx.strokeRect(20, 20, w - 40, h - 40);
       ctx.fillStyle = PALETTE.stoneDark;
       ctx.fillRect(60, 80, 24, 540);
+      ctx.fillRect(w - 84, 80, 24, 540);
+
+      // Fireflies
+      for (let i = 0; i < gameState.fireflies.length; i++) {
+        const f = gameState.fireflies[i];
+        const a = 0.35 + 0.45 * Math.sin(gameState.elapsedTime * 3 + f.phase);
+        ctx.fillStyle = "rgba(255, 217, 112, " + a + ")";
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawBobbinsAndThreads() {
+      // Target Seam Pattern guides
+      gameState.targetSeams.forEach(function (s) {
+        const nA = gameState.nodes.find(function (n) { return n.id === s.from; });
+        const nB = gameState.nodes.find(function (n) { return n.id === s.to; });
+        if (!nA || !nB) return;
+        ctx.save();
+        ctx.setLineDash(s.done ? [] : [8, 8]);
+        ctx.strokeStyle = s.done ? PALETTE.goldGlow : "rgba(224, 184, 76, 0.28)";
+        ctx.lineWidth = s.done ? 5 : 2;
+        ctx.beginPath();
+        ctx.moveTo(nA.x, nA.y);
+        ctx.lineTo(nB.x, nB.y);
+        ctx.stroke();
