@@ -79,3 +79,30 @@
     pathHistory: [],
     counterweights: [],
     debrisParticles: [],
+    fireflies: [],
+    threadParticles: [],
+
+    tutorialMessages: [],
+    tutorialIndex: 0,
+    tutorialTimer: 0,
+
+    uiButtons: {
+      startGame: { id: "btn-start", x: 490, y: 330, width: 300, height: 52, label: "START GAME" },
+      levelSelect: { id: "btn-levels", x: 490, y: 396, width: 300, height: 48, label: "LEVEL SELECTION" },
+      instructions: { id: "btn-inst", x: 490, y: 458, width: 300, height: 48, label: "INSTRUCTIONS" },
+      backMenu: { id: "btn-back", x: 515, y: 585, width: 250, height: 48, label: "MAIN MENU" },
+      lvl1Btn: { id: "btn-lvl1", x: 350, y: 280, width: 260, height: 145, label: "LEVEL 1" },
+      lvl2Btn: { id: "btn-lvl2", x: 670, y: 280, width: 260, height: 145, label: "LEVEL 2" },
+      mute: { id: "btn-mute", x: 964, y: 16, width: 82, height: 34, label: "SOUND" },
+      pause: { id: "btn-pause", x: 1054, y: 16, width: 92, height: 34, label: "PAUSE" },
+      restart: { id: "btn-restart", x: 1156, y: 16, width: 96, height: 34, label: "RESTART" },
+      braceStones: { id: "btn-brace", x: 1030, y: 575, width: 205, height: 40, label: "[F] BRACE STONES" },
+      resume: { id: "btn-resume", x: 515, y: 330, width: 250, height: 48, label: "RESUME" },
+      nextLevel: { id: "btn-next", x: 515, y: 330, width: 250, height: 48, label: "NEXT GARDEN" },
+      pauseRestart: { id: "btn-p-restart", x: 515, y: 392, width: 250, height: 48, label: "RESTART" },
+      pauseMenu: { id: "btn-p-menu", x: 515, y: 454, width: 250, height: 48, label: "MAIN MENU" }
+    }
+  };
+
+  const AudioFX = (function () {
+    let ctx = null;
