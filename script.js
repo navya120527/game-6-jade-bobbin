@@ -943,3 +943,30 @@
 
     function render() {
       drawImperialGarden();
+      if (gameState.gameStatus === GAME_STATUS.MENU) drawMenu();
+      else if (gameState.gameStatus === GAME_STATUS.LEVEL_SELECT) drawLevelSelect();
+      else if (gameState.gameStatus === GAME_STATUS.INSTRUCTIONS) drawInstructions();
+      else {
+        drawBobbinsAndThreads();
+        drawHazardsAndPlayer();
+        drawHud();
+        if (gameState.gameStatus === GAME_STATUS.PAUSED) {
+          drawModal("GARDEN PAUSED", "Spool: " + gameState.spoolRemaining + "/" + gameState.spoolMax, [gameState.uiButtons.resume, gameState.uiButtons.pauseRestart, gameState.uiButtons.pauseMenu], PALETTE.gold);
+        } else if (gameState.gameStatus === GAME_STATUS.WON) {
+          const list = gameState.currentLevel < 2
+            ? [gameState.uiButtons.nextLevel, gameState.uiButtons.pauseRestart, gameState.uiButtons.pauseMenu]
+            : [gameState.uiButtons.pauseRestart, gameState.uiButtons.pauseMenu];
+          drawModal(
+            gameState.currentLevel === 2 ? "IMPERIAL LOOM MASTERED!" : "SEAM PATTERN COMPLETE!",
+            "Score: " + gameState.score + "  |  Spool Left: " + gameState.spoolRemaining,
+            list,
+            PALETTE.jadeBright
+          );
+        } else if (gameState.gameStatus === GAME_STATUS.LOST) {
+          drawModal("WEAVING FAILED", gameState.failureReason, [gameState.uiButtons.pauseRestart, gameState.uiButtons.pauseMenu], PALETTE.danger);
+        }
+      }
+    }
+
+    let lastTimestamp = 0;
+    function frameLoop(timestamp) {
