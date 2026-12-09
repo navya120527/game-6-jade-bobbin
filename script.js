@@ -214,3 +214,30 @@
         { id: "N5", label: "5", x: 470, y: 485, radius: 26 }
       ];
       gameState.targetSeams = [
+        { from: "N1", to: "N2", cost: 24, done: false },
+        { from: "N2", to: "N3", cost: 24, done: false },
+        { from: "N3", to: "N4", cost: 24, done: false },
+        { from: "N4", to: "N5", cost: 24, done: false },
+        { from: "N5", to: "N1", cost: 24, done: false }
+      ];
+      gameState.requiredSeams = 5;
+      gameState.shadowActive = true;
+      gameState.player.x = 260;
+      gameState.player.y = 360;
+      gameState.shadow = { x: 260, y: 360, radius: 15, ready: false };
+      gameState.pathHistory = [{ x: 260, y: 360, t: 0 }];
+      gameState.counterweights = [
+        { id: "SW1", label: "West Stone", x: 150, y: 245, width: 64, height: 84, crack: 0, rate: 7.5 },
+        { id: "SW2", label: "East Stone", x: 1066, y: 245, width: 64, height: 84, crack: 0, rate: 8.5 }
+      ];
+      gameState.tutorialMessages = [
+        "Level 2: Avoid the 3-second trailing shadow & brace cracking stones [F]!"
+      ];
+    }
+
+    gameState.statusMessage = gameState.tutorialMessages[0];
+    gameState.gameStatus = GAME_STATUS.PLAYING;
+  }
+
+  function createRuntime(canvas, stageContainer) {
+    const ctx = canvas.getContext("2d");
