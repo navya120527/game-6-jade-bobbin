@@ -538,3 +538,30 @@
             startLevel(gameState.currentLevel);
           } else {
             if ((hit === btns.braceStones || keysJustPressed.has("KeyF")) && gameState.currentLevel === 2) {
+              braceCounterweights();
+            }
+
+            // Direct number keys 1..5 to select/wind bobbin nodes
+            for (let ni = 0; ni < gameState.nodes.length; ni++) {
+              if (keysJustPressed.has("Digit" + (ni + 1))) {
+                selectOrWindNode(gameState.nodes[ni].id);
+              }
+            }
+
+            // Mouse hover/click on bobbin nodes
+            for (let ni = 0; ni < gameState.nodes.length; ni++) {
+              const n = gameState.nodes[ni];
+              if (pointInCircle(mouse.x, mouse.y, n.x, n.y, n.radius + 6)) {
+                gameState.hoveredId = n.id;
+                if (mouse.justPressed) {
+                  selectOrWindNode(n.id);
+                }
+              }
+            }
+
+            if (gameState.gameStatus === GAME_STATUS.PLAYING) {
+              updatePlayerAndShadow(dt);
+            }
+            if (gameState.gameStatus === GAME_STATUS.PLAYING) {
+              updateCounterweights(dt);
+            }
